@@ -2382,10 +2382,10 @@ fn run_rustfmt(
         // If line endings are different, send the entire file.
         // Diffing would not work here, as the line endings might be the only
         // difference.
-        Ok(Some(to_proto::text_edit_vec(
-            &line_index,
-            TextEdit::replace(TextRange::up_to(TextSize::of(&*file)), new_text),
-        )))
+        Err(LspError::new(
+            -32098,
+            "Cannot format range with mismatched Unix/DOS line endings".into(),
+        ).into())
     } else if *file == new_text {
         // The document is already formatted correctly -- no edits needed.
         Ok(None)
