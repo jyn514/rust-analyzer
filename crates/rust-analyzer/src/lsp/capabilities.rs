@@ -314,6 +314,13 @@ impl ClientCapabilities {
         .unwrap_or_default()
     }
 
+    pub fn range_formatting_dynamic_registration(&self) -> bool {
+        (|| -> _ {
+            self.0.text_document.as_ref()?.range_formatting.as_ref()?.dynamic_registration
+        })()
+        .unwrap_or_default()
+    }
+
     pub fn did_change_watched_files_relative_pattern_support(&self) -> bool {
         (|| -> _ {
             self.0.workspace.as_ref()?.did_change_watched_files.as_ref()?.relative_pattern_support

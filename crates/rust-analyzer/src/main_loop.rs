@@ -249,6 +249,22 @@ impl GlobalState {
         );
     }
 
+    pub(super) fn register_range_formatting_capability(&mut self) {
+        match self.config.rustfmt(None) {
+            crate::config::RustfmtConfig::Rustfmt { enable_range_formatting: true, .. } => {}
+            _ => return,
+        }
+        let registration = lsp_types::Registration {
+            id: "textDocument/rangeFormatting".to_owned(),
+            method: "textDocument/rangeFormatting".to_owned(),
+            register_options: None,
+        };
+        self.send_request::<lsp_types::request::RegisterCapability>(
+            lsp_types::RegistrationParams { registrations: vec![registration] },
+            |_, _| (),
+        );
+    }
+
     fn next_event(
         &self,
         inbox: &Receiver<lsp_server::Message>,

@@ -97,6 +97,11 @@ impl GlobalState {
                 &self.config.lru_query_capacities_config().cloned().unwrap_or_default(),
             );
         }
+        if self.config.rustfmt(None) != old_config.rustfmt(None) {
+            // self.sender.send();
+            self.register_range_formatting_capability()
+        }
+
 
         if self.config.linked_or_discovered_projects() != old_config.linked_or_discovered_projects()
         {
